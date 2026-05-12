@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Hub</title>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --bg-dark: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            /* Cyber Grid Background */
+            background-image: 
+                linear-gradient(rgba(18, 18, 20, 0.85), rgba(18, 18, 20, 0.85)),
+                linear-gradient(to right, #222 1px, transparent 1px),
+                linear-gradient(to bottom, #222 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 50px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 242, 255, 0.3));
+        }
+
+        /* The Grid Logic */
+        .container {
+            display: grid;
+            /* This creates columns that are at least 250px wide. 
+               It will fit 2 per row on smaller screens and more on wider ones */
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 25px;
+            max-width: 600px; /* Limits it to 2 columns mostly */
+            width: 100%;
+        }
+
+        /* Responsive tweak: 1 column on mobile phones */
+        @media (max-width: 500px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .nav-card {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 35px 20px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.2);
+        }
+
+        .nav-card h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .nav-card p {
+            font-size: 0.85rem;
+            opacity: 0.5;
+            margin-top: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Subtle Glow Overlay */
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 15px;
+            background: radial-gradient(circle at center, var(--neon-blue), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-card:hover::before {
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Project Hub</h1>
+
+    <div class="container">
+        <!-- Row 1 -->
+        <a href="https://fruits-dev.github.io/Turtle/" class="nav-card">
+            <h2>Turtle Clicker</h2>
+            <p>Idle & Prestige</p>
+        </a>
+
+        <a href="https://fruits-dev.github.io/Shiti-casino/" class="nav-card">
+            <h2>Shiti Casino</h2>
+            <p>Risk & Reward</p>
+        </a>
+
+        <!-- Row 2 -->
+        <a href="#" class="nav-card" style="opacity: 0.4; cursor: default;">
+            <h2>POKÉQUEST</h2>
+            <p>play the world of pokemon</p>
+        </a>
+
+        <a href="#" class="nav-card" style="opacity: 0.4; cursor: default;">
+            <h2>Cat cafe</h2>
+            <p>Coming Soon</p>
+        </a>
+    </div>
+
+</body>
+</html>
